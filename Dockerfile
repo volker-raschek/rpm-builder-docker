@@ -1,4 +1,4 @@
-FROM docker.io/library/rust:1.98.0-slim-bullseye AS build
+FROM docker.io/library/rust:1.98.0-slim-trixie AS build
 
 ARG RPMBUILDER_VERSION=master
 
@@ -17,7 +17,7 @@ RUN set -e && \
     cd /rpm-builder && \
     cargo build --profile release
 
-FROM docker.io/library/debian:bullseye-slim
+FROM docker.io/library/debian:trixie-slim
 
 COPY --from=build /rpm-builder/target/release/rpm-builder /usr/bin/rpm-builder
 
