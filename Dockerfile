@@ -1,4 +1,4 @@
-FROM docker.io/library/rust:1.98.0-slim-trixie AS build
+FROM docker.io/library/rust:1.100.1-slim-trixie AS build
 
 ARG RPMBUILDER_VERSION=master
 
